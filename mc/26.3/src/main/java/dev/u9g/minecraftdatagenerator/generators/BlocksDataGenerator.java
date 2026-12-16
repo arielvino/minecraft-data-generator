@@ -117,10 +117,10 @@ public class BlocksDataGenerator implements IDataGenerator {
             return "default";
         }
         return matchingMaterials.stream()
-            .filter(m -> !m.getMaterialName().startsWith("incorrect_for_"))
-            .findFirst()
-            .map(MaterialsDataGenerator.MaterialInfo::getMaterialName)
-            .orElseGet(() -> matchingMaterials.getFirst().getMaterialName());
+                .filter(material -> !material.getMaterialName().startsWith("incorrect_for_"))
+                .findFirst()
+                .map(MaterialsDataGenerator.MaterialInfo::getMaterialName)
+                .orElseGet(() -> matchingMaterials.getFirst().getMaterialName());
     }
 
     public static JsonObject generateBlock(List<MaterialsDataGenerator.MaterialInfo> materials, Block block) {
