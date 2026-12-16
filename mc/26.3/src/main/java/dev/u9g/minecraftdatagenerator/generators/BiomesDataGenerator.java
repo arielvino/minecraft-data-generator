@@ -94,11 +94,13 @@ public class BiomesDataGenerator implements IDataGenerator {
         //biomeDesc.addProperty("depth", biome.getDepth()); - Doesn't exist anymore in minecraft source
         biomeDesc.addProperty("dimension", dimension);
         biomeDesc.addProperty("displayName", DGU.translateText(localizationKey));
-        // In 1.21.11, sky color moved to EnvironmentAttributes; in 26.3 it is a float RGB vector
+        // In 1.21.11, sky color moved to EnvironmentAttributes
+        // In 26.3, RGB color attributes are stored as Vector3fc instead of packed ints
         EnvironmentAttributeMap.Entry<Vector3fc, ?> skyColorEntry = biome.getAttributes().get(EnvironmentAttributes.SKY_COLOR);
         int skyColor = 0;
-        if (skyColorEntry != null && skyColorEntry.argument() instanceof Vector3fc rgb) {
-            skyColor = ARGB.colorFromVector3f(rgb) & 0xFFFFFF;
+        if (skyColorEntry != null && skyColorEntry.argument() instanceof Vector3fc skyColorVec) {
+            // convert to RGB
+            skyColor = ARGB.colorFromVector3f(skyColorVec) & 0xFFFFFF;
         }
         biomeDesc.addProperty("color", skyColor);
         //biomeDesc.addProperty("rainfall", biome.getDownfall());// - removed in 1.19.4
